@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadid Ahmed Dhrubo | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/50a0e648d3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="ambient-light"></div>
+    <div class="ambient-light red-light"></div>
+
+    <nav>
+        <div class="nav-container">
+            <span class="logo">Sadid Ahmed</span>
+            <ul id="sidemenu">
+                <i class="fa-solid fa-xmark mobile-toggle" onclick="closemenu()"></i>
+                <li><a href="#header" data-i18n="nav_home">Home</a></li>
+                <li><a href="#about" data-i18n="nav_about">About</a></li>
+                <li><a href="#research" data-i18n="nav_research">Research</a></li>
+                <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div class="nav-right-controls">
+                <button id="lang-toggle" onclick="toggleLanguage()">日本語 / EN</button>
+                <i class="fa-solid fa-bars mobile-toggle" onclick="openmenu()"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header id="header">
+        <div class="container hero">
+            <div class="hero-badge" data-i18n="hero_badge">Biomedical Engineer</div>
+            <h1><span data-i18n="hero_title_pre">Hi, I am</span><br><span class="gradient-text" data-i18n="hero_title_name">Sadid Ahmed Dhrubo</span></h1>
+            <p class="hero-desc" data-i18n="hero_desc">Fourth-year undergraduate from Bangladesh specializing in machine learning, image processing, and point-of-care diagnostic devices.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary" data-i18n="btn_contact">Contact Me</a>
+                <a href="#about" class="btn btn-secondary"><span data-i18n="btn_discover">Discover More</span> <i class="fa-solid fa-chevron-down"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container row">
+            <div class="about-col-1">
+                <img src="Images/myself.jpg" alt="Sadid">
+            </div>
+            <div class="about-col-2">
+                <h2 class="sub-title" data-i18n="about_title">About Me</h2>
+                <p data-i18n="about_desc">My work centers on the intersection of software and clinical diagnostics. I have built optical imaging setups utilizing microcontrollers, global shutter cameras, and computer vision pipelines to develop accessible healthcare solutions.</p>
+                
+                <div class="tab-titles">
+                    <button class="tab-links active-link" onclick="opentab(event, 'skills')" data-i18n="tab_skills">Skills</button>
+                    <button class="tab-links" onclick="opentab(event, 'education')" data-i18n="tab_education">Education</button>
+                    <button class="tab-links" onclick="opentab(event, 'certifications')" data-i18n="tab_cert">Certifications</button>
+                </div>
+                
+                <div class="tab-contents active-tab" id="skills">
+                    <ul>
+                        <li><span class="highlight">Programming & Computation</span> Python, MATLAB, OpenCV, ANSYS, Solidworks</li>
+                        <li><span class="highlight">Embedded Systems</span> Raspberry Pi (Zero W, Pi 4), ESP32, Arduino Mega 2560</li>
+                        <li><span class="highlight">Hardware</span> Arducam OV2311 Monochrome Global Shutter, 64MP Autofocus Modules, SBFI Devices</li>
+                    </ul>
+                </div>
+                
+                <div class="tab-contents" id="education">
+                    <ul>
+                        <li><span class="highlight">B.Sc. in Biomedical Engineering</span> Bangladesh University of Engineering and Technology (2022-Present)</li>
+                        <li><span class="highlight">Higher Secondary Certificate</span> Notre Dame College (2019-2022)</li>
+                    </ul>
+                </div>
+                
+                <div class="tab-contents" id="certifications">
+                    <ul>
+                        <li><span class="highlight">Standardized Testing</span> GRE: 334/340 (August 2026)</li>
+                        <li> SAT: 1520/1600 (March 2021)</li>
+                        <li><span class="highlight">Language Proficiency</span> JLPT N1 Certification (July 2025)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research">
+        <div class="container">
+            <h2 class="sub-title" data-i18n="research_title">Clinical Research</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Dual-Wavelength Autofluorescence Imaging Device</h3>
+                    <h4>Point-of-Care Oral Cancer Screening</h4>
+                    <p>Developed a low-cost, handheld optical screening prototype targeting NADH and FAD fluorophores. Currently initiating clinical validation trials at diagnostic institutes. Abstract accepted for the CMU poster presentation competition.</p>
+                </div>
+                <div class="card">
+                    <h3>Smartphone-Based Fundus Imaging Dataset</h3>
+                    <h4>Undergraduate Thesis Project</h4>
+                    <p>Curating a publication-grade retinal dataset using the Remidio NM-10 camera and hospital records from BIHS. Established data synchronization protocols, metadata fields, and clinical parameter inclusion criteria.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="sub-title" data-i18n="projects_title">Technical Projects</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Deep Learning for Infection Detection in Diabetic Foot Ulcers</h3>
+                    <h4>Dataset-Constrained Replication of DFINET</h4>
+                    <p>Performed an open-source replication of the 22-layer DFINET architecture using the public Kaggle DFU dataset. Implemented shades-of-gray color normalization and a targeted six-fold augmentation pipeline, attaining a validation accuracy of 98.57%.</p>
+                </div>
+                <div class="card">
+                    <h3>Voice-Based Parkinson's Disease Screening & Provenance Evaluation</h3>
+                    <h4>Staged Evaluation on Telephone and In-the-Wild Speech</h4>
+                    <p>Investigated how recording provenance and dataset bias confound acoustic Parkinson's disease screening using a fixed 23-feature frame-level digital signal processing pipeline and a three-criterion consensus ranking. Demonstrated that source-matched in-the-wild configurations achieved 89.5% accuracy across support vector machine kernels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container row">
+            <div class="contact-left">
+                <h2 class="sub-title" data-i18n="contact_title">Contact Me</h2>
+                <div class="contact-info">
+                    <p><i class="fa-solid fa-location-dot"></i> Dhaka, Bangladesh</p>
+                </div>
+                <div class="social-icon">
+                    <a href="https://github.com/sadidadhrubo"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/sadid-ahmed-dhrubo-9436862a0/"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+                <a href="Images/Sadid Ahmed CV.pdf" download class="btn btn-secondary" data-i18n="download_cv">Download CV</a>
+            </div>
+            <div class="contact-right">
+                <form name="submit-to-google-sheet">
+                    <input type="text" name="Name" placeholder="Your Name" required data-i18n-placeholder="form_name">
+                    <input type="email" name="email" placeholder="Your Email" required data-i18n-placeholder="form_email">
+                    <textarea name="message" rows="5" placeholder="Your Message" required data-i18n-placeholder="form_msg"></textarea>
+                    <button type="submit" class="btn btn-primary" data-i18n="form_submit">Submit</button>
+                </form>
+                <span id="msg"></span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer_text">Copyright © Sadid Ahmed Dhrubo.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
